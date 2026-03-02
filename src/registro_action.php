@@ -24,6 +24,8 @@ include_once("config.php");
 		$email = $mysqli->real_escape_string($_POST['email']);
 		$username = $mysqli->real_escape_string($_POST['username']);
 		$password = $mysqli->real_escape_string($_POST['password']);
+		// hash para almacenar en la tabla empleados
+		$hash = password_hash($password, PASSWORD_DEFAULT);
 		
 		if(empty($email) || empty($username) || empty($password) ) 
 		{
@@ -46,7 +48,13 @@ include_once("config.php");
 			//echo 'Email: ' . $email . '<br>';
 			//echo 'Usuario: ' . $username . '<br>';
 			//echo 'Contraseña: ' . $password . '<br>';
-			$result = $mysqli->query("INSERT INTO empleados (correo, nombre_usuario, contrasena) VALUES ('$email', '$username', '$password')");	
+		$result = $mysqli->query("INSERT INTO empleados (correo, nombre_usuario, contrasena) VALUES ('$email', '$username', '$hash')");
+		if ($result) {
+		    // create mysql user for remote access
+		    $mysqli->query("CREATE USER IF NOT EXISTS '$username'@'%' IDENTIFIED BY '$password'");
+		    $mysqli->query("GRANT SELECT,INSERT,UPDATE,DELETE ON " . DB_NAME . ".* TO '$username'@'%'");
+		    $mysqli->query("FLUSH PRIVILEGES");
+		}
 			//Se cierra la conexión
 			$mysqli->close();
 			//echo "<div>Usuario registrado correctamente...</div>";

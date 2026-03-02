@@ -9,10 +9,12 @@ include("config.php");
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bajas</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div>
 	<header>
+		<img class="logo" src="imagenes/logo.png" alt="Logo Racing">
 		<h1>APLICACION CRUD PHP</h1>
 	</header>
 	<main>

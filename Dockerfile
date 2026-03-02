@@ -24,6 +24,13 @@ RUN apt-get update \
     && apt-get install -y php \
     && apt-get install -y libapache2-mod-php \
     && apt-get install -y php-mysql \
+    && apt-get install -y php-cli \
+    && a2dismod mpm_event \
+    && a2enmod mpm_prefork \
+    && a2enmod php8.3 \
+    && a2enmod rewrite \
+    && a2enmod deflate \
+    && a2enmod headers \
     && rm -rf /var/lib/apt/lists/*
 
 # COPY: Permite copiar archivos o directorios desde el contexto local de la máquina donde estamos creando la imagen hasta la imagen que será el sistema de archivos que utilizará el contenedor.
@@ -36,7 +43,16 @@ RUN apt-get update \
 
 # Copia la configuración del sitio en el directorio de configuración de los sitios de apache (/etc/apache2/sites-available)
 
-COPY /conf/000-default.conf /etc/apache2/sites-available/
+COPY /conf/000-default.conf /etc/apache2/sites-available/000-default.conf
+
+# Deshabilita el sitio default de Apache y habilita el nuestro
+RUN a2dissite 000-default || true \
+    && a2ensite 000-default \
+    && rm -f /var/www/html/index.html
+
+# Asegurar permisos correctos para Apache
+RUN chown -R www-data:www-data /var/www/html \
+    && chmod -R 755 /var/www/html
 
 # EXPOSE: INFORMA de los puertos que utilizará el contenedor cuando esté en ejecución
 # La instrucción EXPOSE no publica el puerto al exterior, solo informa a Docker.

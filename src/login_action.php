@@ -55,10 +55,11 @@ session_start();
 				//Nota: También se puede utilizar el método fetch_assoc de la siguiente manera: $fila = $resultado->fetch_assoc();
 				//Comprueba la contraseña. Recuerda que en este ejemplo la contraseña se almacena en texto plano (no es seguro). En un entorno real debe estar cifrada o al menos hasheada
 				$fila = $resultado->fetch_array();
-				if ($password !== $fila['contrasena']) {
+				$stored = $fila['contrasena'];
+				// admite hash o texto plano
+				if (!password_verify($password, $stored) && $password !== $stored) {
 					//Contraseña incorrecta
 					$_SESSION['login_error'] = 'Contraseña incorrecta';
-					echo 'Contraseña incorrecta<br>';
 					header("Location: login.php");
 					exit();
 				} //fin si

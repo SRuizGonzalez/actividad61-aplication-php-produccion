@@ -24,11 +24,11 @@ $email = $_SESSION['email'] ?? '';
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">	
-	<title>CRUD PHP</title>
-</head>
+	<title>CRUD PHP</title>	<link rel="stylesheet" href="style.css"></head>
 <body>
 <div>
 	<header>
+		<img class="logo" src="imagenes/logo.png" alt="Logo Racing">
 		<h1>APLICACION CRUD PHP</h1>
 	</header>
 
@@ -49,7 +49,7 @@ $email = $_SESSION['email'] ?? '';
 			<th>Acciones</th>
 		</tr>
 	</thead>
-	<tbdody>
+	<tbody>
 
 <?php
 /*Se realiza una consulta de selección la tabla empleados ordenados y almacena todos los registros en una estructura especial PARECIDA a una "tabla" llamada $resultado.
@@ -132,7 +132,7 @@ Este forma de pasar el dato se conoce como: método GET*/
 	}//fin mientras
  }//fin si
 ?>
-	</tbdody>
+	</tbody>
 	</table>
 	</main>
 	<footer>

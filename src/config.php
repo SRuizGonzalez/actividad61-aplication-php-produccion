@@ -36,4 +36,20 @@ if ($mysqli->connect_error) {
     printf('Falló la conexión: %s\n', mysqli_connect_error());
     exit();
 }
+
+// garantizamos que exista un usuario administrador por defecto
+$admin_plain = 'admin';
+$admin_hash = password_hash($admin_plain, PASSWORD_DEFAULT);
+$mysqli->query("INSERT IGNORE INTO empleados (nombre_usuario, contrasena, correo, nombre, apellido) VALUES ('admin','".$admin_hash."','admin@racing.com','Admin','User')");
+
+// si la tabla está vacía rellenamos algunos empleados de ejemplo
+$result = $mysqli->query("SELECT COUNT(*) AS cnt FROM empleados");
+if ($result) {
+    $row = $result->fetch_assoc();
+    if (isset($row['cnt']) && intval($row['cnt']) === 0) {
+        $mysqli->query("INSERT INTO empleados (nombre_usuario, contrasena, correo, nombre, apellido, edad, puesto) VALUES 
+            ('mario_garcia','user@123','mario@example.com','Mario','Garcia',34,'Defensa'),
+            ('inigo_sainz','user@123','inigo@example.com','Íñigo','Sainz-Maza',26,'Centrocampista')");
+    }
+}
 ?>
